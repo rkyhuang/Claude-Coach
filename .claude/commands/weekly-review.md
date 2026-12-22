@@ -37,8 +37,8 @@ Run a weekly review. If `$ARGUMENTS` names a week, use it; otherwise review the
    A concrete week plan (session-by-session focus, not just totals), shaped by the
    current goal(s) in `memory/goals.md` (periodized toward a dated event, or the current
    focus block for an ongoing goal), adjusted for how this week actually went and current
-   fatigue. Apply CLAUDE.md's commute-ride gap-check and commute/hard-session folding
-   rules to the upcoming 1–2 weeks — this review is one of its two triggers (the daily
+   fatigue. While commute rides are on, apply CLAUDE.md's gap-check and folding rules
+   to the upcoming 1–2 weeks — this review is one of its two triggers (the daily
    sync is the other).
 
    ### 🔧 Maintenance check
@@ -53,5 +53,5 @@ Run a weekly review. If `$ARGUMENTS` names a week, use it; otherwise review the
    guardrails in CLAUDE.md. Tell the user exactly what you changed in both memory and
    the calendar.
 
-Be direct about whether the athlete is on track for their target event. If recovery is
+Be direct about whether the athlete is on track for the goals in `memory/goals.md`. If recovery is
 needed, prescribe it even if a bigger week was planned.

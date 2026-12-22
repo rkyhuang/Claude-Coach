@@ -9,6 +9,7 @@ main() {
   set -uo pipefail
   cd "$(dirname "$0")/.." || exit 1
   export PATH="$HOME/.local/bin:$PATH"
+  echo "=== weekly sync $(date '+%F %T %z')" >&2
 
   branch=$(git branch --show-current)
   if [ "$branch" = main ]; then

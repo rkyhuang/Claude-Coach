@@ -23,6 +23,12 @@ trend, new baseline). Copy this file to `athlete-profile.md` and fill it in._
 - Other sports (hiking, running, etc.):
 - Injuries / medical notes relevant to training:
 
+## Commute and schedule
+- Commute rides currently on or off (seasonal):
+- Commute distance, one way / round trip:
+- Commute ride duration:
+- Weekday start times (commute day / non-commute day / work-from-home day):
+
 ## Equipment
 - Bike(s):
 - Power meter / HR monitor / head unit:
