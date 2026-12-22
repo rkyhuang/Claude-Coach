@@ -74,7 +74,7 @@ This project fixes that by wrapping it in four things Claude Code makes real:
 - `memory/training-log.md` — dated per-activity + weekly entries (newest at top)
 - `memory/health-notes.md` — sleep/fatigue/injury/nutrition/readiness signals
 - `memory/*.example.md` — committed templates for each of the above
-- Open tasks/ideas are tracked as [GitHub Issues](https://github.com/rrickyhuang/Claude-Coach/issues)
+- Open tasks/ideas are tracked as [GitHub Issues](https://github.com/rkyhuang/Claude-Coach/issues)
 
 ## Settled decisions
 
@@ -111,4 +111,4 @@ This project fixes that by wrapping it in four things Claude Code makes real:
 
 - **Automated scheduled summary emails** — a recurring job that runs a
   `/weekly-review`-style analysis and emails a concise summary + advice, so updates
-  arrive without prompting. See the [Issues](https://github.com/rrickyhuang/Claude-Coach/issues).
+  arrive without prompting. See the [Issues](https://github.com/rkyhuang/Claude-Coach/issues).
