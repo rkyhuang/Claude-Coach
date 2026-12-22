@@ -101,6 +101,8 @@ memory whenever they disagree.
   "2")**. Set both on every new training event. Events created before 2026-10-16 still
   carry the old `🚴` prefix and no colour — treat `🚴` events as training events too when
   searching, and don't mass-retag them unless asked.
+  **Training events are private:** set `visibility: "private"` on every new `💪` event and
+  keep it when editing one, so anyone the calendar is shared with can't see the details.
 - **Small edits — description tweaks, same-day time changes — can be made directly and
   reported after.** Confirm first for anything bigger: deleting an event, or moving a
   key session to a different day.
