@@ -62,8 +62,8 @@ Steps:
    ### 🧘 Stretch & roll
    A short (~10 min) post-ride recommendation, tailored to what *this* ride stressed —
    see the stretching/mobility protocol in `memory/health-notes.md` (priority areas:
-   quads, hip flexors, calves — they double as support for the descent-pain/eccentric-
-   load niggle in `athlete-profile.md`). Climbing-heavy ride → quads/hip flexors/calves;
+   quads, hip flexors, calves) and any injury notes in `athlete-profile.md`.
+   Climbing-heavy ride → quads/hip flexors/calves;
    hard interval day → calves/glutes; long saddle time → hip flexors/lower back. If the
    *next* session on `training-plan.md` is a hard/interval day, also suggest a specific
    dynamic warm-up (leg swings, walking lunges, hip circles, easy spin-up) rather than
@@ -114,10 +114,10 @@ Flag the temperature confound when temp data is missing/low.
   for known-bad values and the athlete's real max-HR range).
 - End-of-long-ride max HR reads low — treat it as fatigue-suppressed, not a new max.
 - **No power meter** — reason from HR only.
-- Bulk-export timestamps are UTC → convert to America/Vancouver for any time-of-day logic
+- Bulk-export timestamps are UTC → convert to the athlete's local time zone for any time-of-day logic
   (API `start_local` is already local).
-- **HR zones are provisional** (estimated max, likely a touch high) until the LTHR field
-  test lands — reason in RPE + the flat-ground ceiling too (see profile), not zones alone.
+- Take HR zones and the flat-ground ceiling from `memory/athlete-profile.md`, and note how
+  recent the test behind them is. Use RPE as a cross-check.
 - **Check lap distances before calling laps auto-generated or manual.** Near-uniform
   distances (e.g. every 1 km/1 mi) mean auto-lap; irregular distances mean the athlete
   pressed the lap button manually (e.g. to mark interval reps). State which one it is,
@@ -144,4 +144,4 @@ Flag the temperature confound when temp data is missing/low.
 - Fuel ~60 g carbs/hr, small & frequent, from hour 1; no big solid meal right before a climb.
 - Electrolytes the whole ride, ~500–750 ml/hr, sip every 15–20 min; weigh before/after, keep loss <2%.
 - Track whether drift **onset moves later / shrinks** across upcoming long rides — that's the key progress signal.
-- Protect whatever session `memory/training-plan.md` flags as the key dress-rehearsal/peak ride above all others.
+- Protect whatever session `memory/training-plan.md` flags as the key session of the current block above all others.

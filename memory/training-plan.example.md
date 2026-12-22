@@ -60,11 +60,11 @@ Deliberately does NOT include a post-ride stretch/roll section — that's data-d
 not written into the calendar ahead of time. Pre-ride dynamic warm-up prep can still live
 in the event description since it's decidable in advance.
 
-Use the athlete's real weekday start times (see `athlete-profile.md`'s Schedule &
-logistics section) rather than an arbitrary default when scheduling after-work sessions.
+Use the athlete's real weekday start times (see `athlete-profile.md`'s "Commute and
+schedule" section) rather than an arbitrary default when scheduling after-work sessions.
 
 **When a session is folded into a commute leg:** never collapse the commute distance and
-the training distance into one blended number (e.g. "~34+ km") — it reads as ambiguous
+the training distance into one blended number — it reads as ambiguous
 and the math is easy to get wrong. Instead break the `<b>Distance:</b>` line into its
 actual separate legs:
 ```

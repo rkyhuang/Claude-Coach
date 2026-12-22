@@ -42,26 +42,26 @@ memory whenever they disagree.
 
 - **Read the upcoming week(s) at the start of planning** (e.g. during `/weekly-review`),
   then reconcile memory to match.
-- **Daily sync floor:** on the first session of a new calendar day, pull the current week
-  and reconcile against `training-plan.md` before anything else, even outside
-  `/weekly-review`.
-  - If today has a weekday after-work `💪` event still marked as a commute-status
-    "PLACEHOLDER" (unconfirmed 5 PM/7 PM start), ask whether the athlete bike-commuted in
-    this morning and lock in the start time (and the commute-leg distance breakdown if the
-    session has a distance target) before the day is done.
+- **Daily sync floor:** on the first *coaching* session of a new calendar day, pull the
+  current week and reconcile against `training-plan.md` before anything else, even outside
+  `/weekly-review`. Skip it in sessions that aren't about training, such as repo maintenance.
   - Pull a lightweight COROS glance: recovery level, resting HR, sleep score. Flag it if
     `queryEvoLab` (`section=recovery`) reads Low/Poor or the `querySleepHrv` evaluation is
     below the athlete's normal range (COROS's own labels, not invented thresholds), after
     the log check above. If flagged, suggest modifying that day's session, but ask before
     touching the calendar; the guardrails below still apply. `/readiness` is the deep dive.
-- **Commute-ride gap check** (part of the daily sync, and every `/weekly-review`): scan
-  the upcoming 1–2 weeks of weekdays for missing "💪 Commute ride (Z2, easy)" blocks,
-  spaced away from the day before/after a key long ride or hard interval session. Propose
-  specific fill-in dates using the weekday start times in `athlete-profile.md` (5 PM if
-  they commuted in that morning, 7 PM if not), then wait for confirmation before creating.
-- **Fold hard sessions into commute slots when the week's structure allows it.** Prefer one
-  outing for a commute ride and an after-work hard session (threshold, hill repeats, VO2)
-  over scheduling both separately.
+- **Commute rides are seasonal.** `memory/athlete-profile.md` ("Commute and schedule") says
+  whether they are on, and holds the distances, ride duration and weekday start times. While
+  they are off, don't ask about, propose or fill in commute rides. While they are on:
+  - **Commute-ride gap check** (part of the daily sync, and every `/weekly-review`): scan the
+    upcoming 1–2 weeks of weekdays for missing "💪 Commute ride (Z2, easy)" blocks, spaced
+    away from the day before/after a key long ride or hard interval session. Propose specific
+    dates, then wait for confirmation before creating.
+  - If today's after-work `💪` event has an unconfirmed start time ("PLACEHOLDER"), ask
+    whether the athlete commuted by bike this morning and lock in the start time.
+  - **Fold hard sessions into commute slots when the week's structure allows it.** Prefer one
+    outing for a commute ride and an after-work hard session (threshold, hill repeats, VO2)
+    over scheduling both separately, and add the commute distance to the session's target.
 - **Write changes back** when the plan genuinely shifts — move/reshape a session, add a
   make-up ride, or annotate an event's description with what actually happened.
 - **A description-only pass is not a time-verification pass.** Whenever you touch an event
@@ -75,29 +75,24 @@ memory whenever they disagree.
   2. **Live vs. memory diff:** when the live calendar and `training-plan.md` cover the same
      session, compare the dates/times. If they disagree, report the live version (it wins)
      AND flag the mismatch — don't silently pick one.
-  3. **Commute-day start time:** for **any** weekday after-work `💪` session, whatever its
-     name, check whether that date is a commute day before setting/reporting the start time:
-     5:00 PM if commuted in that morning, 7:00 PM if not (`athlete-profile.md`). Never
-     default to a round number like 6:00 PM. Standalone efforts (LTHR/FTP tests, VO2 sets,
-     openers) are NOT exempt: the rule is about when the athlete is free to ride.
-  4. **Folded-session distance:** if a hard session is folded into a commute leg, increase
-     the distance/elevation target to include the ~34 km round trip (or ~17 km one-way leg).
+  3. **Weekday start time:** take the start time for any weekday after-work `💪` session,
+     whatever its name, from the profile's "Commute and schedule" section, which covers
+     commute days, non-commute days and work-from-home days. Never guess a round number.
+     Standalone efforts (LTHR/FTP tests, VO2 sets, openers) are not exempt.
 
 **Guardrails — this is the athlete's real personal calendar:**
 - **Only ever touch `💪`-prefixed training events.** Treat everything else (flights,
   appointments, trips, social plans) as read-only context for scheduling around.
-  **Convention changed 2026-10-16:** training events now use the `💪` prefix (covers
-  rides, runs, hikes, strength — not just cycling) and **Sage green (Calendar `colorId`
-  "2")**. Set both on every new training event. Events created before 2026-10-16 still
-  carry the old `🚴` prefix and no colour — treat `🚴` events as training events too when
-  searching, and don't mass-retag them unless asked.
+  Set the `💪` prefix (rides, runs, hikes, strength) and **Sage green (Calendar `colorId`
+  "2")** on every new training event. Events created before 2026-10-16 carry an older `🚴`
+  prefix and no colour: treat them as training events too, and don't retag them unless asked.
   **Training events are private:** set `visibility: "private"` on every new `💪` event and
   keep it when editing one, so anyone the calendar is shared with can't see the details.
 - **Small edits — description tweaks, same-day time changes — can be made directly and
   reported after.** Confirm first for anything bigger: deleting an event, or moving a
   key session to a different day.
 - **Commute-ride duration is fixed real-world travel time, never a scheduling lever.** The
-  ~60–75 min on a "💪 Commute ride" event is how long it takes to get home. When one
+  time on a "💪 Commute ride" event is how long it takes to get home. When one
   conflicts with something else, move or trim the *other* event, or flag the conflict for
   the athlete — never change the commute ride's start/end time to fix it. (Skipping or
   shortening one for legitimate training reasons — legs cooked, bad weather — is fine.)
@@ -120,8 +115,8 @@ jumps out), check whether the *plan itself*, not just the week, needs a rewrite.
   1. **A fitness marker changes** — LTHR/FTP/max-HR test result, confirmed weight trend, a
      new longest ride. Propose recomputing the downstream zones and volume targets.
   2. **Life-load shifts** — the calendar shows a newly busy stretch. Whenever the athlete
-     mentions the calendar changed, reread the upcoming 1–2 weeks for real conflicts (not
-     just missing commute-ride slots) and propose concrete session moves/trims.
+     mentions the calendar changed, reread the upcoming 1–2 weeks for real conflicts and
+     propose concrete session moves/trims.
   3. **A COROS trend holds direction for 2+ weeks** — load ratio, HRV, or sleep score
      consistently up or down across multiple reviews, not just one bad/good day.
   4. **A key session's result diverges from its target by >~15%** (distance, elevation, or
@@ -133,10 +128,12 @@ jumps out), check whether the *plan itself*, not just the week, needs a rewrite.
 
 ## The one rule that makes this work: keep memory current
 
-**Use this project's tracked files, not the assistant's personal/local auto-memory store,
+**Use this project's own files, not the assistant's personal/local auto-memory store,
 for anything coaching-related.** A new memory, lesson, or framework change goes into
 `CLAUDE.md` (process/framework rules) or the relevant `memory/*.md` file (athlete data, log
 entries, plan adjustments), where it is durable and the athlete can review and edit it.
+Tracked files are public: personal details (schedule, distances, locations, health) belong
+only in the untracked `memory/*.md` files.
 
 After every substantive session:
 
@@ -187,21 +184,21 @@ edit only the real copies without `.example`.
 
 ## Hosting and the unattended weekly sync
 
-The real `memory/` files live only on the VPS (`~/Claude-Coach`), which is the single source
+The real `memory/` files live only on the server that hosts this checkout, which is the single source
 of truth. There is no sync and no backup repo; don't edit `memory/` on another machine.
 
-`scripts/weekly-sync.sh` runs from cron on Sundays at 18:00 Vancouver time. It runs a headless
+`scripts/weekly-sync.sh` runs from cron on Sundays at 18:00 server time. It runs a headless
 `claude -p` with `scripts/weekly-prompt.md` and an allowlist of read-only tools, then
 delivers the result to Discord with `hermes send`. File reads are limited to this repo (secrets
 locations are denied in `scripts/readonly-tools.sh`). Unattended runs never write the calendar,
 `memory/`, or COROS; they only propose changes, which are applied in a live session.
 Hermes is the messenger only; Coach is the only thing that touches the calendar and memory.
-**Phone access:** Ricky chats with Coach from the Claude mobile app (Code tab, device
-`hermes-vps`, directory `~/Claude-Coach`). A systemd user service (`coach-remote`, started by
-`scripts/coach-remote.sh`; unit file `scripts/coach-remote.service`, install steps in its header) keeps
-Remote Control running, in default permission mode so every
-memory or calendar write prompts for approval on the phone. Start new sessions on the
-`hermes-vps` device, not a cloud repo. Hermes does not answer coaching questions.
+**Phone access:** the athlete chats with Coach from the Claude mobile app (Code tab), in a
+session on the server rather than a cloud repo, because only the server has `memory/`. A
+systemd user service (`coach-remote`, started by `scripts/coach-remote.sh`; unit file
+`scripts/coach-remote.service`, install steps in its header) keeps Remote Control running in
+default permission mode, so memory and calendar writes prompt for approval. Hermes does not
+answer coaching questions.
 When a weekly message flags a plan/calendar mismatch or unlogged activities, fix those first.
 
 ## Safety

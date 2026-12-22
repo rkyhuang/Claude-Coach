@@ -1,5 +1,5 @@
 # systemd user unit for the Remote Control server. Install (once, after
-# `sudo loginctl enable-linger ricky`):
+# `sudo loginctl enable-linger $USER`):
 #   systemctl --user link ~/Claude-Coach/scripts/coach-remote.service
 #   systemctl --user enable --now coach-remote.service
 [Unit]
