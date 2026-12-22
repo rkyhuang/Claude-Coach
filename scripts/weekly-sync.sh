@@ -26,6 +26,8 @@ main() {
 
   if [ $rc -ne 0 ]; then
     echo "claude exited $rc" >&2
+    # claude prints some errors, such as failed logins, to stdout. Log them with the exit code.
+    printf '%s\n' "${out:0:2000}" >&2
     out="Coach weekly sync failed (exit $rc). See ~/Claude-Coach/weekly-sync.log on the VPS."
   elif [ "$(echo "$out" | tr -d '[:space:]')" = "[SILENT]" ]; then
     return 0
