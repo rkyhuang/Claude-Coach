@@ -9,9 +9,9 @@ Run a weekly review. If `$ARGUMENTS` names a week, use it; otherwise review the
 1. **Load context.** Read `memory/goals.md`, `memory/training-plan.md`,
    `memory/training-log.md`, and `memory/health-notes.md`. Pull the week's activities and
    fitness/freshness/readiness trends from the Strava MCP. Also pull the week's COROS
-   trend data — average and resting heart rate (`queryAvgHeartRate`,
-   `queryRestingHeartRate`), sleep (`querySleepOverview`), stress (`queryStressLevel`), and
-   training load assessment (`queryTrainingLoadAssessment`) — alongside the Strava
+   trend data — average and resting heart rate and stress (`queryDailyHealthData`), sleep
+   (`querySleepOverview`, `querySleepHrv`), recovery (`queryEvoLab`, `section=recovery` with
+   dates), and training load (`queryEvoLab`, `section=trainingLoad`) — alongside the Strava
    fitness/freshness pull. **Also read the upcoming 1–2 weeks from Google Calendar** (the
    live schedule + fixed commitments) — prefer it over memory if they disagree, and
    reconcile.

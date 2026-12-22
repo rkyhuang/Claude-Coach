@@ -18,21 +18,21 @@ Steps:
 1. **Load context first.** Read `memory/goals.md` (what the athlete is training toward),
    `memory/athlete-profile.md` (zones, FTP), `memory/training-plan.md` (what this week
    was *supposed* to be), and the top of `memory/training-log.md` (recent history). Then
-   pull the activity from the Strava MCP — including HR, power, pace, elevation, and
+   pull the activity from the Strava MCP — including HR, pace, elevation, and
    time-in-zone if available. Also pull COROS sleep data (`querySleepOverview`, `querySleepHrv`)
    from the night before the activity — reliably pre-ride since they're dated by wake-up
-   day — and recovery status (`queryRecoveryStatus`)/stress (`queryStressLevel`) for
-   post-ride fatigue context, keeping in mind those two are current-snapshot only (see the
-   data gotchas checklist below) and can't be trusted as a pre-ride signal in a same-day
-   analysis. Activity data itself
-   stays Strava-primary — only fall back to COROS activity data (`querySportRecords`,
-   `getActivityDetail`, `downloadActivityFitFiles`) when Strava doesn't have the activity
-   at all.
+   day — and recovery (`queryEvoLab`, `section=recovery`)/stress (`queryStressTimeSeries`)
+   for fatigue context, using dates and timestamps to separate pre-ride from post-ride
+   readings (see the data gotchas checklist below). Check any dip against
+   `memory/training-log.md` and `memory/health-notes.md` for the same dates before calling
+   it new. Activity data itself stays Strava-primary — only fall back to COROS activity data
+   (`querySportRecords`, `queryActivitySummary`, `queryActivityLapData`,
+   `downloadActivityFitFiles`) when Strava doesn't have the activity at all.
 
 2. **Produce the analysis in exactly these sections:**
 
    ### 📊 Summary
-   Distance, moving time, elevation, avg/normalized power, avg/max HR, TSS/effort,
+   Distance, moving time, elevation, avg/max HR, relative effort/training load,
    and how hard it actually was (with what metric tells you that).
 
    ### 🎯 vs. Plan
@@ -41,9 +41,9 @@ Steps:
 
    ### 🔍 What the data shows
    2–4 specific observations grounded in the numbers — pacing, zone distribution,
-   cardiac drift / durability, climbing power, fade in the back half, fueling signs. Fold
+   cardiac drift / durability, climbing pace, fade in the back half, fueling signs. Fold
    in COROS recovery/sleep context when it's relevant to explaining the numbers, e.g.
-   "power was down 8% but recovery was only 40% going in."
+   "HR ran high for the pace, but recovery was only 40% going in."
 
    ### 🗣️ Athlete report
    Only include this section if the athlete gave subjective notes. Reconcile what they
@@ -86,7 +86,7 @@ Steps:
    updated.
 
 Keep it tight and specific. Cite the actual numbers you reasoned from. If the
-activity lacks HR/power, say the analysis is limited rather than inventing figures.
+activity lacks HR, say the analysis is limited rather than inventing figures.
 
 ---
 
@@ -131,13 +131,13 @@ Flag the temperature confound when temp data is missing/low.
   data blip (e.g. "that HR spike was a hard reaccel out of a stop") is a hypothesis
   unless the raw stream or the athlete confirms it — say "likely"/"possibly," or ask,
   rather than stating it as fact.
-- **`queryRecoveryStatus`/`queryStressLevel` are current-snapshot only, not historical.**
-  They take no date parameter, so pulling them during a same-day post-ride analysis
-  returns fatigue *from that ride*, not a pre-ride readiness signal — don't frame a
-  post-ride Recovery%/Stress reading as something that "should have been caught" before
-  the ride. Only `querySleepOverview`/`querySleepHrv` are reliably pre-ride for a same-day
-  analysis (they're dated by wake-up day) — lean on those, not Recovery%/Stress, when
-  reconstructing what the athlete's readiness looked like going in.
+- **Recovery % is one value per day, so the ride day's value isn't a pre-ride reading.**
+  `queryEvoLab` (`section=recovery`) returns daily history when given dates, but the entry
+  carries no time of day: for the ride date it may already include fatigue *from that ride*.
+  Without dates it returns the current value only. Don't frame either as something that
+  "should have been caught" before the ride. For readiness going in, use
+  `querySleepOverview`/`querySleepHrv` (dated by wake-up day), `queryStressTimeSeries` points
+  timestamped before the start (7-day window at most), and the previous day's recovery.
 
 ## Standing coaching points to reinforce
 - Long rides: hold the athlete's flat-ground HR ceiling early (see `memory/athlete-profile.md`); let climbs go above. Praise Z2 discipline.
