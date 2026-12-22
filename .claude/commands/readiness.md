@@ -11,13 +11,17 @@ wants the complete picture rather than just the headline flag.
 1. **Load context first.** Read `memory/goals.md` and `memory/training-plan.md` (what
    today or the next session is supposed to be), and the top of `memory/health-notes.md`
    (recent signals, ongoing niggles). Then pull from the COROS MCP:
-   - Recovery status (`queryRecoveryStatus`)
+   - Recovery status (`queryEvoLab`, `section=recovery`; add dates for a past day)
    - Sleep HRV assessment vs. baseline (`querySleepHrv`)
    - Sleep data/architecture (`querySleepOverview`)
-   - Stress trend (`queryStressLevel`)
-   - Training load assessment (`queryTrainingLoadAssessment`)
-   - Fitness assessment overview (`queryFitnessAssessmentOverview`), if relevant to the
-     question at hand
+   - Stress trend (`queryDailyHealthData` with `metrics=stress` for daily averages;
+     `queryStressTimeSeries` for within-day detail, 7 days at most)
+   - Training load assessment (`queryEvoLab`, `section=trainingLoad`)
+   - Fitness assessment overview (`queryEvoLab`, `section=overview`), if relevant
+     to the question at hand
+
+   Before calling any dip new, check `memory/training-log.md` and `memory/health-notes.md`
+   for the same dates; cite the existing entry if it already explains the reading.
 
 2. **Produce the report in these sections:**
 
