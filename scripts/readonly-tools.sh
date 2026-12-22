@@ -5,5 +5,5 @@ REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 C=mcp__claude_ai_COROS__
 S=mcp__claude_ai_Strava__
 G=mcp__claude_ai_Google_Calendar__
-ALLOWED="Read(/${REPO}/**),${G}list_events,${G}search_events,${G}get_event,${G}list_calendars,${S}list_activities,${S}get_activity_performance,${S}get_athlete_profile,${S}get_gear,${S}get_activity_streams,${C}queryRecoveryStatus,${C}querySleepHrv,${C}querySleepOverview,${C}queryRestingHeartRate,${C}queryStressLevel,${C}queryTrainingLoadAssessment,${C}queryDailyHealthData"
+ALLOWED="Read(/${REPO}/**),${G}list_events,${G}search_events,${G}get_event,${G}list_calendars,${S}list_activities,${S}get_activity_performance,${S}get_athlete_profile,${S}get_gear,${S}get_activity_streams,${C}queryEvoLab,${C}querySleepHrv,${C}querySleepOverview,${C}queryStressTimeSeries,${C}queryDailyHealthData"
 DENIED="Read(~/.hermes/**),Read(~/.claude/**),Read(~/.claude.json),Read(~/.ssh/**),Read(~/.git-credentials),Read(~/.config/**),Read(~/.local/**),Read(~/.npm/**),Read(//etc/**),Bash,Edit,Write,NotebookEdit,WebFetch,WebSearch"
